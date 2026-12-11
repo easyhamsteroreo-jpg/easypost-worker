@@ -8,24 +8,34 @@
 <meta name="theme-color" content="#0b0d11">
 <title>POS-термінал</title>
 <style>
-:root{--font:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif}
 *{box-sizing:border-box;-webkit-box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-html,body{margin:0;height:100%;overflow:hidden;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-family:var(--font);touch-action:manipulation;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;touch-action:manipulation;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
 body{background:#0b0d11;background:-webkit-radial-gradient(50% 30%,ellipse farthest-corner,#242b38 0%,#0b0d11 75%);background:radial-gradient(900px 620px at 50% 30%,#242b38 0%,#0b0d11 75%)}
-#stage{position:absolute;width:320px;height:480px;left:0;top:0;-webkit-transform-origin:0 0;transform-origin:0 0}
+#stage{position:absolute;width:320px;height:480px;left:0;top:0;-webkit-transform-origin:0 0;transform-origin:0 0;-webkit-perspective:1200px;perspective:1200px}
 
-/* ===== корпус ===== */
-#term{position:relative;width:300px;height:428px;border-radius:34px 34px 44px 44px;
+/* ===== корпус и живой переворот ===== */
+#rot{position:absolute;left:10px;top:50px;width:300px;height:428px;-webkit-transition:-webkit-transform .7s cubic-bezier(.3,.7,.2,1);transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+#rot.flip{-webkit-transform:rotateY(180deg);transform:rotateY(180deg)}
+
+#term{position:absolute;left:0;top:0;width:300px;height:428px;border-radius:34px 34px 44px 44px;
  background:#1f2227;background:-webkit-linear-gradient(290deg,#30333b 0%,#1f2227 45%,#15171b 100%);background:linear-gradient(160deg,#30333b 0%,#1f2227 45%,#15171b 100%);
  border:1px solid rgba(255,255,255,.07);
  -webkit-box-shadow:0 36px 60px -12px rgba(0,0,0,.8),0 10px 20px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -3px 8px rgba(0,0,0,.5);
  box-shadow:0 36px 60px -12px rgba(0,0,0,.8),0 10px 20px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -3px 8px rgba(0,0,0,.5)}
 #term:before{content:"";position:absolute;left:14px;right:14px;top:2px;height:48px;border-radius:30px 30px 50px 50px/18px 18px 30px 30px;
  background:-webkit-linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,0));background:linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,0));pointer-events:none}
-#slot{position:absolute;right:-2px;top:150px;width:5px;height:120px;border-radius:3px;background:-webkit-linear-gradient(right,#050607,#23262b);background:linear-gradient(270deg,#050607,#23262b);-webkit-transition:box-shadow .2s;transition:box-shadow .2s}
-#slot.on{-webkit-box-shadow:0 0 10px #34e57b;box-shadow:0 0 10px #34e57b}
+
+#back{position:absolute;top:0;left:0;width:300px;height:428px;display:none;-webkit-transform:rotateY(180deg);transform:rotateY(180deg);border-radius:34px 34px 44px 44px;text-align:center;
+ background:#15171b;background:-webkit-linear-gradient(250deg,#2c2f36,#15171b);background:linear-gradient(200deg,#2c2f36,#15171b);border:1px solid rgba(255,255,255,.07);
+ -webkit-box-shadow:0 36px 60px -12px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.14);box-shadow:0 36px 60px -12px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.14)}
+#back:before{content:"";position:absolute;left:18px;right:18px;top:18px;bottom:18px;border-radius:24px 24px 34px 34px;border:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.015);pointer-events:none}
+
+#rot.show-back #term{display:none}
+#rot.show-back #back{display:block}
+
+#slot{position:absolute;right:-2px;top:150px;width:5px;height:120px;border-radius:3px;background:-webkit-linear-gradient(right,#050607,#23262b);background:linear-gradient(270deg,#050607,#23262b)}
 #brand{position:absolute;left:20px;top:13px;height:20px;line-height:20px}
-#brand b{display:inline-block;background:#00a651;color:#fff;padding:0 10px;border-radius:10px;font-size:10px;font-weight:700;letter-spacing:1px}
+#brand b{display:inline-block;background:#00a651;color:#fff;padding:0 10px;border-radius:10px;font-size:10px;font-weight:700;letter-spacing:1.2px}
 #nfcmark{position:absolute;left:137px;top:10px;width:26px;height:24px;opacity:.55}
 #leds{position:absolute;right:20px;top:18px;white-space:nowrap}
 .led{display:inline-block;vertical-align:middle;width:6px;height:6px;border-radius:50%;background:#2a2d33;-webkit-box-shadow:inset 0 1px 1px rgba(0,0,0,.7);box-shadow:inset 0 1px 1px rgba(0,0,0,.7)}
@@ -42,28 +52,28 @@ body{background:#0b0d11;background:-webkit-radial-gradient(50% 30%,ellipse farth
  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),inset 0 3px 8px #000,0 1px 0 rgba(255,255,255,.1)}
 #frame:after{content:"";position:absolute;top:6px;left:6px;right:6px;bottom:6px;border-radius:10px;pointer-events:none;
  background:-webkit-linear-gradient(335deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,0) 38%);background:linear-gradient(115deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,0) 38%)}
-#lcd{position:relative;width:232px;height:122px;border-radius:11px;overflow:hidden;background:var(--bg);color:var(--fg)}
+#lcd{position:relative;width:232px;height:122px;border-radius:11px;overflow:hidden;background:#050608;color:#10241a}
 
-.hd{position:absolute;left:0;right:0;top:0;height:18px;line-height:18px;font-size:10px;font-weight:700;padding:0 9px;letter-spacing:.3px;background:var(--hb);color:var(--hf)}
-.hd .clk{float:right;font-weight:500;opacity:.9;font-variant-numeric:tabular-nums}
+.hd{position:absolute;left:0;right:0;top:0;height:18px;line-height:18px;font-size:10px;font-weight:700;padding:0 9px;letter-spacing:.3px;color:#fff}
+.hd .clk{float:right;font-weight:500;opacity:.9}
 .bd{position:absolute;left:0;right:0;top:18px;bottom:0;text-align:center;padding:4px 6px 0}
-.ttl{font-size:9px;font-weight:700;letter-spacing:1.4px;height:12px;line-height:12px;position:relative;color:var(--ac)}
+.ttl{font-size:9px;font-weight:700;letter-spacing:1.4px;height:12px;line-height:12px;position:relative}
 .ttl.l{text-align:left;padding-left:8px}
 .ttl .ar{position:absolute;right:8px;top:0;letter-spacing:2px}
-.lab{font-size:11px;margin-top:4px;color:var(--mu)}
-.amt{font-size:27px;font-weight:700;margin-top:3px;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.lab{font-size:11px;margin-top:4px}
+.amt{font-size:27px;font-weight:700;margin-top:3px;letter-spacing:-.4px}
 .amt.sm{font-size:14px;margin-top:1px;letter-spacing:0}
-.hint{position:absolute;left:0;right:0;bottom:4px;font-size:8.5px;color:var(--mu)}
+.hint{position:absolute;left:0;right:0;bottom:4px;font-size:8.5px}
 .t1{font-size:13px;font-weight:700;margin-top:4px}
 .t1.s{font-size:11.5px}
-.t2{font-size:10px;margin-top:3px;color:var(--mu)}
-.ln{font-size:10px;margin-top:2px;color:var(--mu);font-variant-numeric:tabular-nums}
+.t2{font-size:10px;margin-top:3px}
+.ln{font-size:10px;margin-top:2px}
 .pin{margin-top:6px;font-size:0}
-.pin i{display:inline-block;width:30px;height:30px;line-height:28px;margin:0 3px;border-radius:9px;font-style:normal;font-size:16px;border:1.5px solid var(--ln);background:var(--pb);color:var(--fg)}
-.spin{width:26px;height:26px;margin:7px auto 0;border:3px solid var(--ln);border-top-color:var(--ac);border-radius:50%;-webkit-animation:sp .8s linear infinite;animation:sp .8s linear infinite}
+.pin i{display:inline-block;width:30px;height:30px;line-height:28px;margin:0 3px;border-radius:9px;font-style:normal;font-size:16px;border:1.5px solid #c3d4c9;background:#fff;color:#10241a}
+.spin{width:26px;height:26px;margin:7px auto 0;border:3px solid #c3d4c9;border-top-color:#00a651;border-radius:50%;-webkit-animation:sp .8s linear infinite;animation:sp .8s linear infinite}
 @-webkit-keyframes sp{to{-webkit-transform:rotate(360deg)}}
 @keyframes sp{to{transform:rotate(360deg)}}
-.wave{margin-top:4px;color:var(--ac)}
+.wave{margin-top:4px}
 .wave path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;opacity:.2;-webkit-animation:wv 1.2s infinite;animation:wv 1.2s infinite}
 .wave path:nth-child(2){-webkit-animation-delay:.2s;animation-delay:.2s}
 .wave path:nth-child(3){-webkit-animation-delay:.4s;animation-delay:.4s}
@@ -72,15 +82,13 @@ body{background:#0b0d11;background:-webkit-radial-gradient(50% 30%,ellipse farth
 .shake{-webkit-animation:shk .35s;animation:shk .35s}
 @-webkit-keyframes shk{20%{-webkit-transform:translateX(-5px)}40%{-webkit-transform:translateX(5px)}60%{-webkit-transform:translateX(-4px)}80%{-webkit-transform:translateX(3px)}}
 @keyframes shk{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
-.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
 
 .menu{list-style:none;margin:3px 0 0;padding:0}
 .menu li{height:17px;line-height:17px;margin:0 5px 2px;padding:0 7px;border-radius:7px;text-align:left;font-size:10.5px;font-weight:600;white-space:nowrap;overflow:hidden}
 .menu li b{display:inline-block;width:14px;font-weight:700;opacity:.6}
-.menu li.sel{background:var(--sel);color:var(--sf)}
 .menu li.sel b{opacity:.9}
 
-.boot{position:absolute;top:0;left:0;right:0;bottom:0;text-align:center;background:var(--bb);color:#fff}
+.boot{position:absolute;top:0;left:0;right:0;bottom:0;text-align:center;color:#fff}
 .boot .bl{margin-top:36px;font-size:25px;font-weight:700;letter-spacing:-.2px}
 .boot .bs{margin-top:6px;font-size:10px;opacity:.8}
 .boot .bar{position:absolute;left:44px;right:44px;bottom:20px;height:4px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}
@@ -99,15 +107,55 @@ body{background:#0b0d11;background:-webkit-radial-gradient(50% 30%,ellipse farth
 @-webkit-keyframes vk{to{stroke-dashoffset:0}}
 @keyframes vk{to{stroke-dashoffset:0}}
 
-/* ===== скины дисплея ===== */
-.sk-oschad{--bg:linear-gradient(#f8fbf9,#e6efe9);--fg:#10241a;--mu:#5b7566;--ac:#00a651;--hb:#00a651;--hf:#fff;--sel:#00a651;--sf:#fff;--ln:#c3d4c9;--pb:#fff;--ok:#0a8a3e;--bad:#c4281c;--warn:#a56a00;--bb:#00a651}
-.sk-mono{--bg:#0f0f11;--fg:#f5f5f6;--mu:#8e8e96;--ac:#ff5a50;--hb:#000;--hf:#fff;--sel:#fff;--sf:#000;--ln:#3a3a41;--pb:#1b1b1e;--ok:#3ddc84;--bad:#ff6a60;--warn:#ffb347;--bb:#000}
-.sk-mono .hd{border-bottom:2px solid var(--ac)}
-.sk-mono .boot .bl{text-transform:lowercase;letter-spacing:1px}
-.sk-mono .boot .bar i{background:var(--ac)}
-.sk-privat{--bg:linear-gradient(#fbfdf9,#e9f1e2);--fg:#1f2c14;--mu:#61784d;--ac:#5fa81c;--hb:#6ab023;--hf:#fff;--sel:#6ab023;--sf:#fff;--ln:#cfe0c2;--pb:#fff;--ok:#3f8a12;--bad:#c4281c;--warn:#a56a00;--bb:#6ab023}
-.sk-alfa{--bg:#fff;--fg:#1a1a1a;--mu:#6b6b6b;--ac:#ef3124;--hb:#ef3124;--hf:#fff;--sel:#ef3124;--sf:#fff;--ln:#e6d2d0;--pb:#fff;--ok:#1a9a3a;--bad:#ef3124;--warn:#b87400;--bb:#ef3124}
-.sk-vtb{--bg:linear-gradient(#f6f9fd,#e3ebf6);--fg:#0f1d3a;--mu:#56658a;--ac:#0a2896;--hb:#0a2896;--hf:#fff;--sel:#0a2896;--sf:#fff;--ln:#c5d0e6;--pb:#fff;--ok:#0a8a3e;--bad:#c4281c;--warn:#a56a00;--bb:#0a2896}
+/* ===== СКИНЫ ДИСПЛЕЯ (ПРЯМЫЕ ЦВЕТА ДЛЯ iOS 9) ===== */
+/* Ощадбанк */
+#lcd.sk-oschad{background:#eef5f0;background:-webkit-linear-gradient(#f8fbf9,#e6efe9);background:linear-gradient(#f8fbf9,#e6efe9);color:#10241a}
+#lcd.sk-oschad .hd,#lcd.sk-oschad .boot,#lcd.sk-oschad .menu li.sel{background:#00a651;color:#fff}
+#lcd.sk-oschad .ttl,#lcd.sk-oschad .wave,#lcd.sk-oschad .edge{color:#00a651}
+#lcd.sk-oschad .lab,#lcd.sk-oschad .hint,#lcd.sk-oschad .t2,#lcd.sk-oschad .ln{color:#5b7566}
+#lcd.sk-oschad .pin i{border-color:#c3d4c9;background:#fff;color:#10241a}
+#lcd.sk-oschad .spin{border-color:#c3d4c9;border-top-color:#00a651}
+#lcd.sk-oschad .ok{color:#0a8a3e}#lcd.sk-oschad .bad{color:#c4281c}#lcd.sk-oschad .warn{color:#a56a00}
+
+/* monobank */
+#lcd.sk-mono{background:#0f0f11;color:#f5f5f6}
+#lcd.sk-mono .hd,#lcd.sk-mono .boot{background:#000;color:#fff}
+#lcd.sk-mono .hd{border-bottom:2px solid #ff5a50}
+#lcd.sk-mono .menu li.sel{background:#fff;color:#000}
+#lcd.sk-mono .ttl,#lcd.sk-mono .wave,#lcd.sk-mono .edge{color:#ff5a50}
+#lcd.sk-mono .lab,#lcd.sk-mono .hint,#lcd.sk-mono .t2,#lcd.sk-mono .ln{color:#8e8e96}
+#lcd.sk-mono .pin i{border-color:#3a3a41;background:#1b1b1e;color:#f5f5f6}
+#lcd.sk-mono .spin{border-color:#3a3a41;border-top-color:#ff5a50}
+#lcd.sk-mono .boot .bl{text-transform:lowercase;letter-spacing:1px}
+#lcd.sk-mono .boot .bar i{background:#ff5a50}
+#lcd.sk-mono .ok{color:#3ddc84}#lcd.sk-mono .bad{color:#ff6a60}#lcd.sk-mono .warn{color:#ffb347}
+
+/* ПриватБанк */
+#lcd.sk-privat{background:#eef5e8;background:-webkit-linear-gradient(#fbfdf9,#e9f1e2);background:linear-gradient(#fbfdf9,#e9f1e2);color:#1f2c14}
+#lcd.sk-privat .hd,#lcd.sk-privat .boot,#lcd.sk-privat .menu li.sel{background:#6ab023;color:#fff}
+#lcd.sk-privat .ttl,#lcd.sk-privat .wave,#lcd.sk-privat .edge{color:#5fa81c}
+#lcd.sk-privat .lab,#lcd.sk-privat .hint,#lcd.sk-privat .t2,#lcd.sk-privat .ln{color:#61784d}
+#lcd.sk-privat .pin i{border-color:#cfe0c2;background:#fff;color:#1f2c14}
+#lcd.sk-privat .spin{border-color:#cfe0c2;border-top-color:#5fa81c}
+#lcd.sk-privat .ok{color:#3f8a12}#lcd.sk-privat .bad{color:#c4281c}#lcd.sk-privat .warn{color:#a56a00}
+
+/* Альфа-Банк */
+#lcd.sk-alfa{background:#fff;color:#1a1a1a}
+#lcd.sk-alfa .hd,#lcd.sk-alfa .boot,#lcd.sk-alfa .menu li.sel{background:#ef3124;color:#fff}
+#lcd.sk-alfa .ttl,#lcd.sk-alfa .wave,#lcd.sk-alfa .edge{color:#ef3124}
+#lcd.sk-alfa .lab,#lcd.sk-alfa .hint,#lcd.sk-alfa .t2,#lcd.sk-alfa .ln{color:#6b6b6b}
+#lcd.sk-alfa .pin i{border-color:#e6d2d0;background:#fff;color:#1a1a1a}
+#lcd.sk-alfa .spin{border-color:#e6d2d0;border-top-color:#ef3124}
+#lcd.sk-alfa .ok{color:#1a9a3a}#lcd.sk-alfa .bad{color:#ef3124}#lcd.sk-alfa .warn{color:#b87400}
+
+/* ВТБ Банк */
+#lcd.sk-vtb{background:#eaf0f8;background:-webkit-linear-gradient(#f6f9fd,#e3ebf6);background:linear-gradient(#f6f9fd,#e3ebf6);color:#0f1d3a}
+#lcd.sk-vtb .hd,#lcd.sk-vtb .boot,#lcd.sk-vtb .menu li.sel{background:#0a2896;color:#fff}
+#lcd.sk-vtb .ttl,#lcd.sk-vtb .wave,#lcd.sk-vtb .edge{color:#0a2896}
+#lcd.sk-vtb .lab,#lcd.sk-vtb .hint,#lcd.sk-vtb .t2,#lcd.sk-vtb .ln{color:#56658a}
+#lcd.sk-vtb .pin i{border-color:#c5d0e6;background:#fff;color:#0f1d3a}
+#lcd.sk-vtb .spin{border-color:#c5d0e6;border-top-color:#0a2896}
+#lcd.sk-vtb .ok{color:#0a8a3e}#lcd.sk-vtb .bad{color:#c4281c}#lcd.sk-vtb .warn{color:#a56a00}
 
 /* ===== кнопки ===== */
 .sk,.key{position:absolute;border:0;padding:0;font-family:inherit;outline:none;cursor:pointer;-webkit-appearance:none;-webkit-transition:-webkit-transform .08s,box-shadow .08s,background .15s;transition:transform .08s,box-shadow .08s,background .15s}
@@ -130,38 +178,22 @@ body{background:#0b0d11;background:-webkit-radial-gradient(50% 30%,ellipse farth
 .key:active,.key.dn{-webkit-transform:translateY(3px);transform:translateY(3px);-webkit-box-shadow:0 0 0 #000,inset 0 1px 4px rgba(0,0,0,.45);box-shadow:0 0 0 #000,inset 0 1px 4px rgba(0,0,0,.45)}
 #grille{position:absolute;left:112px;right:112px;bottom:22px;height:4px;border-radius:2px;background:rgba(0,0,0,.55);-webkit-box-shadow:0 1px 0 rgba(255,255,255,.06);box-shadow:0 1px 0 rgba(255,255,255,.06)}
 #model{position:absolute;left:0;right:0;bottom:7px;text-align:center;font-size:7px;letter-spacing:3px;color:#6d727c;font-weight:600}
-#pw{position:fixed;left:0;right:0;bottom:2px;text-align:center;font:9px var(--font);color:#6b717b;z-index:20}
+#pw{position:fixed;left:0;right:0;bottom:2px;text-align:center;font:9px -apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;color:#6b717b;z-index:20}
 #pw a{color:#8a909b}
 
-/* ===== переворот (надёжно для iOS 9) ===== */
-#rot{position:relative;left:10px;top:50px;width:300px;height:428px}
-#rot.flipped #term{display:none}
-#rot:not(.flipped) #back{display:none}
-#back{position:relative;width:300px;height:428px;border-radius:34px 34px 44px 44px;text-align:center;
- background:#15171b;background:-webkit-linear-gradient(250deg,#2c2f36,#15171b);background:linear-gradient(200deg,#2c2f36,#15171b);
- border:1px solid rgba(255,255,255,.07);
- -webkit-box-shadow:0 36px 60px -12px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.14);
- box-shadow:0 36px 60px -12px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.14)}
-#back:before{content:"";position:absolute;left:16px;right:16px;top:16px;bottom:16px;border-radius:26px 26px 36px 36px;
- border:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.015);pointer-events:none}
 #pwr{position:absolute;left:112px;top:170px;width:76px;height:76px;border-radius:50%;border:0;font-size:30px;color:#fff;cursor:pointer;outline:none;-webkit-appearance:none;
  background:#1ca46a;background:-webkit-linear-gradient(#41d594,#1ca46a);background:linear-gradient(#41d594,#1ca46a);-webkit-box-shadow:0 4px 0 #0b5c3b,0 10px 18px rgba(0,0,0,.55),0 0 26px rgba(52,229,123,.35);box-shadow:0 4px 0 #0b5c3b,0 10px 18px rgba(0,0,0,.55),0 0 26px rgba(52,229,123,.35);-webkit-transition:-webkit-transform .08s,background .2s;transition:transform .08s,background .2s}
 #back.off #pwr{background:#b9343a;background:-webkit-linear-gradient(#e0545a,#b9343a);background:linear-gradient(#e0545a,#b9343a);-webkit-box-shadow:0 4px 0 #6a1a1e,0 10px 18px rgba(0,0,0,.55);box-shadow:0 4px 0 #6a1a1e,0 10px 18px rgba(0,0,0,.55)}
 #pwr:active{-webkit-transform:translateY(3px);transform:translateY(3px)}
 #back .bl2{position:absolute;left:0;right:0;top:262px;font-size:9px;letter-spacing:2.5px;color:#8a909b;font-weight:600}
 #bmodel{position:absolute;left:0;right:0;bottom:22px;font-size:7px;letter-spacing:3px;color:#6d727c;font-weight:600}
-#flipbtn{position:absolute;left:100px;top:10px;width:120px;height:30px;border-radius:15px;border:0;color:#cfd3da;font:600 11px var(--font);background:rgba(255,255,255,.08);-webkit-box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);cursor:pointer;z-index:5;outline:none;-webkit-appearance:none}
+#flipbtn{position:absolute;left:100px;top:10px;width:120px;height:30px;border-radius:15px;border:0;color:#cfd3da;font:600 11px -apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;background:rgba(255,255,255,.08);-webkit-box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);cursor:pointer;z-index:5;outline:none;-webkit-appearance:none}
 #flipbtn:active{-webkit-transform:scale(.96);transform:scale(.96)}
-.home .hc{margin-top:14px;font-size:11px;opacity:.85;font-variant-numeric:tabular-nums}
+.home .hc{margin-top:14px;font-size:11px;opacity:.85}
 .home .bl{margin-top:12px}
 .home .hh{position:absolute;left:0;right:0;bottom:8px;font-size:9px;opacity:.8}
-.pm{display:table;width:100%;padding:0 12px;margin-top:8px;font-size:10px;font-weight:600;line-height:13px}
-.pm span{display:table-cell;width:50%}
-.pm span:first-child{text-align:left}
-.pm span:last-child{text-align:right}
-.pm b{font-size:16px}
-.edge{position:absolute;top:44%;font-size:15px;color:var(--ac);-webkit-animation:ed .9s infinite;animation:ed .9s infinite}
-.edge.l{left:5px}.edge.r{right:5px}
+.edge{position:absolute;top:44%;font-size:15px;-webkit-animation:ed .9s infinite;animation:ed .9s infinite}
+.edge.l{left:5px}
 @-webkit-keyframes ed{50%{opacity:.15}}
 @keyframes ed{50%{opacity:.15}}
 </style>
@@ -171,7 +203,7 @@ body{background:#0b0d11;background:-webkit-radial-gradient(50% 30%,ellipse farth
   <button id="flipbtn">⟲ Перевернути</button>
   <div id="rot"><div id="term">
     <div id="slot"></div>
-    <div id="brand"><b id="brandTag">ОЩАДБАНК</b></div>
+    <div id="brand"><b>ОЩАДБАНК</b></div>
     <svg id="nfcmark" viewBox="0 0 26 24"><g fill="none" stroke="#9aa0a9" stroke-width="2.2" stroke-linecap="round"><path d="M6 17 Q9 12 6 7"/><path d="M11 20 Q17 12 11 4"/><path d="M16 23 Q25 12 16 1"/></g></svg>
     <div id="leds"><span class="led"></span><span class="led"></span><span class="led"></span><span class="led"></span></div>
     <div id="frame"><div id="lcd"></div></div>
@@ -190,12 +222,11 @@ body{background:#0b0d11;background:-webkit-radial-gradient(50% 30%,ellipse farth
 <script>
 (function(){
 var TERMINAL_PIN='2580';
-var LIMIT=2345600; /* 23 456,00 грн в копейках */
+var LIMIT=2345600; /* 23 456,00 грн или руб в копейках */
 
 var lcd=document.getElementById('lcd'),stage=document.getElementById('stage');
-var brandTag=document.getElementById('brandTag');
 var leds=document.querySelectorAll('.led');
-var state='BOOT',skin='oschad',sel=0,off=0,cents=0,pin='',timer=null,infoData=null,lastTx=null,sales=[],muted=false,power=true,method=null,shiftInfo=null;
+var state='BOOT',skin='oschad',sel=0,off=0,cents=0,pin='',timer=null,infoData=null,lastTx=null,sales=[],muted=false,power=true,shiftInfo=null;
 
 /* ---------- тексты ---------- */
 var T={
@@ -206,25 +237,25 @@ var T={
   hDone:'[OK] — до меню',auth:'Код авт.',cancelled:'Операцію скасовано',
   refund:'ПОВЕРНЕННЯ',refundNA:'Повернення недоступне',refund2:'Зверніться до банку',
   rcpt:'ЧЕК',noOps:'Немає операцій',noOps2:'Оплат ще не було',rOk:'УСПІШНО',rBad:'ВІДХИЛЕНО',card:'Картка Visa',reason:'Причина',
-  sndOn:'Звук увімкнено',sndOff:'Звук вимкнено',sound:'ЗВУК',connecting:'Підключення…'},
+  sndOn:'Звук увімкнено',sndOff:'Звук вимкнено',sound:'ЗВУК',connecting:'Підключення…',
+  shift:'ЗАКРИТТЯ ЗМІНИ',shiftRun:'Звірка підсумків…',shiftOk:'Зміну закрито',ops:'Операцій',total:'Сума',off:'Термінал вимикається…',xrep:'КОРОТКИЙ ЗВІТ (X)',voidT:'ВІДМІНА',voided:'Операцію відмінено',homeH:'Натисніть «Меню»'},
  ru:{menu:'МЕНЮ',pay:'ОПЛАТА',enterAmt:'Введите сумму',hAmt:'[OK] — далее · [✕] — меню',hMenu:'▲▼ выбор · [OK] — открыть',
   tap:'Приложите карту',conn:'Связь с банком',wt:'Подождите…',enterPin:'Введите ПИН-код',hPin:'[OK] — подтвердить · [←] — стереть',
   proc:'Обработка…',topup:'Пожалуйста, пополните баланс',topup2:'Ожидаем пополнение…',
-  okT:'ОПЛАТА УСПЕШНА',failT:'ОПЛАТА НЕУСПЕШНА',rPin:'Неверный ПИН-код',rFunds:'Недостаточно средств',
+  okT:'ОПЛАТА УСПІШНА',failT:'ОПЛАТА НЕУСПЕШНА',rPin:'Неверный ПИН-код',rFunds:'Недостаточно средств',
   hDone:'[OK] — в меню',auth:'Код авт.',cancelled:'Операция отменена',
   refund:'ВОЗВРАТ',refundNA:'Возврат недоступен',refund2:'Обратитесь в банк',
   rcpt:'ЧЕК',noOps:'Нет операций',noOps2:'Оплат ещё не было',rOk:'УСПЕШНО',rBad:'ОТКЛОНЕНО',card:'Карта Visa',reason:'Причина',
-  sndOn:'Звук включён',sndOff:'Звук выключен',sound:'ЗВУК',connecting:'Подключение…'}
+  sndOn:'Звук включён',sndOff:'Звук выключен',sound:'ЗВУК',connecting:'Подключение…',
+  shift:'ЗАКРЫТИЕ СМЕНЫ',shiftRun:'Сверка итогов…',shiftOk:'Смена закрыта',ops:'Операций',total:'Сумма',off:'Терминал выключается…',xrep:'КРАТКИЙ ОТЧЁТ (X)',voidT:'ОТМЕНА',voided:'Операция отменена',homeH:'Нажмите «Меню»'}
 };
-var X={uk:{pick:'Спосіб оплати',pTap:'Прикласти',pSwipe:'Провести',swipe:'Проведіть картку',hSwipe:'магнітною смугою вниз',shift:'ЗАКРИТТЯ ЗМІНИ',shiftRun:'Звірка підсумків…',shiftOk:'Зміну закрито',ops:'Операцій',total:'Сума',off:'Термінал вимикається…',xrep:'КОРОТКИЙ ЗВІТ (X)',voidT:'ВІДМІНА',voided:'Операцію відмінено',homeH:'Натисніть «Меню»'},
- ru:{pick:'Способ оплаты',pTap:'Приложить',pSwipe:'Провести',swipe:'Проведите карту',hSwipe:'магнитной полосой вниз',shift:'ЗАКРЫТИЕ СМЕНЫ',shiftRun:'Сверка итогов…',shiftOk:'Смена закрыта',ops:'Операций',total:'Сумма',off:'Терминал выключается…',xrep:'КРАТКИЙ ОТЧЁТ (X)',voidT:'ОТМЕНА',voided:'Операция отменена',homeH:'Нажмите «Меню»'}};
-for(var lg in X)for(var kk in X[lg])T[lg][kk]=X[lg][kk];
+
 var SKINS={
- oschad:{lang:'uk',brand:'Ощадбанк',color:'#00a651',menu:[['Оплата товару','pay'],['Повернення','refund'],['Відміна операції','void'],['Копія чека','copy'],['Короткий звіт (X)','xrep'],['Звірка підсумків','shift'],['Підключення до Монобанку','mono'],['Підключення до ПриватБанку','privat'],['Вихід з терміналу','exit']]},
- mono:  {lang:'uk',brand:'monobank',color:'#ff5a50',menu:[['Оплата','pay'],['Підключення до ПриватБанку','privat'],['Підключення до Ощадбанку','oschad'],['Закриття зміни','shift'],['Вихід з терміналу','exit']]},
- privat:{lang:'uk',brand:'ПриватБанк',color:'#6ab023',menu:[['Оплата','pay'],['Повернення','refund'],['Підключення до Монобанку','mono'],['Підключення до Ощадбанку','oschad'],['Закриття зміни','shift'],['Вихід з терміналу','exit']]},
- alfa:  {lang:'ru',brand:'Альфа-Банк',color:'#ef3124',menu:[['Оплата','pay'],['Возврат','refund'],['Подключение к ВТБ Банку','vtb'],['Окончание смены','shift'],['Выход','exit']]},
- vtb:   {lang:'uk',brand:'ВТБ Банк',color:'#0a2896',menu:[['Оплата','pay'],['Повернення','refund'],['Підключення до Альфа-Банку','alfa'],['Закриття зміни','shift'],['Вихід з терміналу','exit']]}
+ oschad:{lang:'uk',cur:'₴',tz:'local',brand:'Ощадбанк',menu:[['Оплата товару','pay'],['Повернення','refund'],['Відміна операції','void'],['Копія чека','copy'],['Короткий звіт (X)','xrep'],['Звірка підсумків','shift'],['Підключення до Монобанку','mono'],['Підключення до ПриватБанку','privat'],['Вихід з терміналу','exit']]},
+ mono:  {lang:'uk',cur:'₴',tz:'local',brand:'monobank',menu:[['Оплата','pay'],['Підключення до ПриватБанку','privat'],['Підключення до Ощадбанку','oschad'],['Закриття зміни','shift'],['Вихід з терміналу','exit']]},
+ privat:{lang:'uk',cur:'₴',tz:'local',brand:'ПриватБанк',menu:[['Оплата','pay'],['Повернення','refund'],['Підключення до Монобанку','mono'],['Підключення до Ощадбанку','oschad'],['Закриття зміни','shift'],['Вихід з терміналу','exit']]},
+ alfa:  {lang:'ru',cur:'₽',tz:'msk',brand:'Альфа-Банк',menu:[['Оплата','pay'],['Возврат','refund'],['Подключение к ВТБ Банку','vtb'],['Окончание смены','shift'],['Выход','exit']]},
+ vtb:   {lang:'ru',cur:'₽',tz:'msk',brand:'ВТБ Банк',menu:[['Оплата','pay'],['Возврат','refund'],['Подключение к Альфа-Банку','alfa'],['Закрытие смены','shift'],['Выход из терминала','exit']]}
 };
 
 /* ---------- звук ---------- */
@@ -248,10 +279,19 @@ function fmt(c){
   var s=(c/100).toFixed(2).split('.');
   return s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'\u00A0')+','+s[1];
 }
+function cur(){return SKINS[skin].cur;}
 function isDigit(k){return typeof k==='string'&&k.length===1&&k>='0'&&k<='9';}
 function p2(n){return (n<10?'0':'')+n;}
-function hhmm(d){d=d||new Date();return p2(d.getHours())+':'+p2(d.getMinutes());}
-function dmy(d){return p2(d.getDate())+'.'+p2(d.getMonth()+1)+'.'+d.getFullYear();}
+function nowDate(){
+  var d=new Date();
+  if(SKINS[skin].tz==='msk'){
+    var utc=d.getTime()+(d.getTimezoneOffset()*60000);
+    return new Date(utc+3*3600000);
+  }
+  return d;
+}
+function hhmm(d){d=d||nowDate();return p2(d.getHours())+':'+p2(d.getMinutes());}
+function dmy(d){d=d||nowDate();return p2(d.getDate())+'.'+p2(d.getMonth()+1)+'.'+d.getFullYear();}
 function shake(el){if(!el)return;el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');}
 function randAuth(){return String(Math.floor(100000+Math.random()*900000));}
 
@@ -263,14 +303,9 @@ var VISA_HTML='<div class="visa"><div class="vt">Visa</div><svg class="vc" viewB
 
 /* ---------- отрисовка ---------- */
 function render(){
-  var sk=SKINS[skin];
-  brandTag.textContent=sk.brand.toUpperCase();
-  brandTag.style.background=sk.color;
-
   if(!power){lcd.className='';lcd.innerHTML='';for(var z=0;z<leds.length;z++)leds[z].className='led';return;}
-  document.getElementById('slot').className=(state==='WAIT'&&method==='swipe')?'on':'';
-  var t=T[sk.lang],b='',full='',ledMode='off';
-  var amtSm='<div class="amt sm">'+fmt(cents)+' ₴</div>';
+  var sk=SKINS[skin],t=T[sk.lang],b='',full='',ledMode='off',cSym=cur();
+  var amtSm='<div class="amt sm">'+fmt(cents)+' '+cSym+'</div>';
   lcd.className='sk-'+skin;
   switch(state){
     case 'BOOT':
@@ -283,14 +318,11 @@ function render(){
       b='<div class="ttl l">'+t.menu+'<span class="ar">'+(off>0?'▲':'')+' '+(off+vis<n?'▼':'')+'</span></div><ul class="menu">'+li+'</ul><div class="hint">'+t.hMenu+'</div>';
       break;
     case 'AMOUNT':
-      b='<div class="ttl">'+t.pay+'</div><div class="lab">'+t.enterAmt+'</div><div class="amt" id="amt">'+fmt(cents)+' ₴</div><div class="hint">'+t.hAmt+'</div>';
+      b='<div class="ttl">'+t.pay+'</div><div class="lab">'+t.enterAmt+'</div><div class="amt" id="amt">'+fmt(cents)+' '+cSym+'</div><div class="hint">'+t.hAmt+'</div>';
       break;
     case 'WAIT':
       ledMode='blink';
-      var H='<div class="ttl">'+t.pay+'</div>'+amtSm;
-      if(!method)b=H+'<div class="t2">'+t.pick+'</div><div class="pm"><span>◀ <b>4</b><br>'+t.pTap+'</span><span><b>6</b> ▶<br>'+t.pSwipe+'</span></div>';
-      else if(method==='tap')b=H+'<div class="t1">'+t.tap+'</div>'+ICON_NFC+'<div class="edge l">◀</div>';
-      else b=H+'<div class="t1">'+t.swipe+'</div><div class="t2">'+t.hSwipe+'</div><div class="edge r">▶</div>';
+      b='<div class="ttl">'+t.pay+'</div>'+amtSm+'<div class="t1">'+t.tap+'</div>'+ICON_NFC+'<div class="edge l">◀</div>';
       break;
     case 'VISA':
       ledMode='all';
@@ -304,27 +336,27 @@ function render(){
       b='<div class="ttl">'+t.pay+'</div>'+amtSm+'<div class="t2">'+t.enterPin+'</div><div class="pin" id="pin">'+d+'</div><div class="hint">'+t.hPin+'</div>';
       break;
     case 'PROCESS':
-      b='<div class="spin" style="margin-top:14px"></div><div class="t1">'+t.proc+'</div><div class="t2">'+fmt(cents)+' ₴</div>';
+      b='<div class="spin" style="margin-top:14px"></div><div class="t1">'+t.proc+'</div><div class="t2">'+fmt(cents)+' '+cSym+'</div>';
       break;
     case 'TOPUP':
       b='<div style="margin-top:6px">'+ICON_WARN+'</div><div class="t1 s warn" style="margin-top:4px">'+t.topup+'</div><div class="t2">'+t.topup2+'</div>';
       break;
     case 'SUCCESS':
       ledMode='ok';
-      b='<div style="margin-top:2px">'+ICON_OK+'</div><div class="t1 ok" style="margin-top:2px">'+t.okT+'</div><div class="ln">'+fmt(lastTx.cents)+' ₴ · '+t.auth+' '+lastTx.auth+'</div><div class="hint">'+t.hDone+'</div>';
+      b='<div style="margin-top:2px">'+ICON_OK+'</div><div class="t1 ok" style="margin-top:2px">'+t.okT+'</div><div class="ln">'+fmt(lastTx.cents)+' '+lastTx.cur+' · '+t.auth+' '+lastTx.auth+'</div><div class="hint">'+t.hDone+'</div>';
       break;
     case 'FAIL':
       ledMode='err';
       b='<div style="margin-top:2px">'+ICON_BAD+'</div><div class="t1 bad" style="margin-top:2px">'+t.failT+'</div><div class="ln">'+(lastTx.reason==='pin'?t.rPin:t.rFunds)+'</div><div class="hint">'+t.hDone+'</div>';
       break;
     case 'HOME':
-      full='<div class="boot home"><div class="hc">'+hhmm()+'</div><div class="bl">'+sk.brand+'</div><div class="bs">'+dmy(new Date())+'</div><div class="hh">'+t.homeH+'</div></div>';
+      full='<div class="boot home"><div class="hc">'+hhmm()+'</div><div class="bl">'+sk.brand+'</div><div class="bs">'+dmy()+'</div><div class="hh">'+t.homeH+'</div></div>';
       break;
     case 'SHIFT':
       b='<div class="ttl">'+t.shift+'</div><div class="spin" style="margin-top:14px"></div><div class="t1 s">'+t.shiftRun+'</div>';
       break;
     case 'SHIFTREP':
-      b='<div class="ttl">'+t.shift+'</div><div style="margin-top:4px">'+ICON_OK+'</div><div class="t1 s ok" style="margin-top:2px">'+t.shiftOk+'</div><div class="ln">'+t.ops+': '+shiftInfo.n+' · '+fmt(shiftInfo.s)+' ₴</div><div class="t2">'+t.off+'</div>';
+      b='<div class="ttl">'+t.shift+'</div><div style="margin-top:4px">'+ICON_OK+'</div><div class="t1 s ok" style="margin-top:2px">'+t.shiftOk+'</div><div class="ln">'+t.ops+': '+shiftInfo.n+' · '+fmt(shiftInfo.s)+' '+cSym+'</div><div class="t2">'+t.off+'</div>';
       break;
     case 'INFO':
       b='<div class="ttl">'+infoData.title+'</div><div class="t1 s '+(infoData.cls||'')+'" style="margin-top:8px">'+infoData.head+'</div>';
@@ -344,7 +376,7 @@ setInterval(function(){var e=lcd.querySelector('.clk,.hc');if(e)e.textContent=hh
 
 /* ---------- переходы между состояниями ---------- */
 function go(s){
-  clearTimeout(timer);state=s;if(s==='WAIT')method=null;render();
+  clearTimeout(timer);state=s;render();
   var tm={
     BOOT:function(){beep(900,.08,0,'sine');beep(1300,.08,.15,'sine');beep(1800,.12,.3,'sine');timer=setTimeout(toMenu,2000);},
     WAIT:function(){beep(1200,.05);},
@@ -367,13 +399,19 @@ function info(title,head,lines,ms,cls){
   state='INFO';render();
   timer=setTimeout(toMenu,ms||3000);
 }
-function connectTo(name){skin=name;sel=0;off=0;cents=0;pin='';go('BOOT');}
+function connectTo(name){
+  var oldCur=SKINS[skin].cur;
+  skin=name;
+  if(SKINS[skin].cur!==oldCur){sales=[];lastTx=null;}
+  sel=0;off=0;cents=0;pin='';
+  go('BOOT');
+}
 
 function finishPay(){
-  var d=new Date(),when=dmy(d)+' '+hhmm(d);
-  if(pin!==TERMINAL_PIN){lastTx={ok:false,reason:'pin',cents:cents,auth:'',when:when};go('FAIL');return;}
-  if(cents>LIMIT){lastTx={ok:false,reason:'funds',cents:cents,auth:'',when:when};go('FAIL');return;}
-  lastTx={ok:true,reason:'',cents:cents,auth:randAuth(),when:when};
+  var d=nowDate(),when=dmy(d)+' '+hhmm(d),cSym=cur();
+  if(pin!==TERMINAL_PIN){lastTx={ok:false,reason:'pin',cents:cents,cur:cSym,auth:'',when:when};go('FAIL');return;}
+  if(cents>LIMIT){lastTx={ok:false,reason:'funds',cents:cents,cur:cSym,auth:'',when:when};go('FAIL');return;}
+  lastTx={ok:true,reason:'',cents:cents,cur:cSym,auth:randAuth(),when:when};
   if(cents===LIMIT)go('TOPUP');else paySuccess();
 }
 function paySuccess(){sales.push(cents);go('VISA');}
@@ -383,22 +421,22 @@ function showTx(){
   if(!lastTx){info(t.rcpt,t.noOps,[t.noOps2],2200,'warn');return;}
   var x=lastTx;
   info(t.rcpt,x.ok?t.rOk:t.rBad,[
-    fmt(x.cents)+' ₴ · '+x.when,
+    fmt(x.cents)+' '+x.cur+' · '+x.when,
     t.card+' •••• 4417',
     x.ok?(t.auth+': '+x.auth):(t.reason+': '+(x.reason==='pin'?t.rPin:t.rFunds))
   ],6000,x.ok?'ok':'bad');
 }
 
 function activate(){
-  var sk=SKINS[skin],t=T[sk.lang],a=sk.menu[sel][1];
+  var sk=SKINS[skin],t=T[sk.lang],a=sk.menu[sel][1],cSym=cur();
   if(a==='pay'){cents=0;go('AMOUNT');}
   else if(a==='refund'){info(t.refund,t.refundNA,[t.refund2],2500,'warn');}
   else if(a==='void'){
     if(!lastTx||!lastTx.ok||lastTx.v){info(t.voidT,t.noOps,[t.noOps2],2200,'warn');}
-    else{lastTx.v=1;sales.pop();info(t.voidT,t.voided,[fmt(lastTx.cents)+' ₴'],3000,'ok');}
+    else{lastTx.v=1;sales.pop();info(t.voidT,t.voided,[fmt(lastTx.cents)+' '+lastTx.cur],3000,'ok');}
   }
   else if(a==='copy'){showTx();}
-  else if(a==='xrep'){var q=0;for(var i=0;i<sales.length;i++)q+=sales[i];info(t.xrep,t.ops+': '+sales.length,[t.total+': '+fmt(q)+' ₴'],5000,'ok');}
+  else if(a==='xrep'){var q=0;for(var i=0;i<sales.length;i++)q+=sales[i];info(t.xrep,t.ops+': '+sales.length,[t.total+': '+fmt(q)+' '+cSym],5000,'ok');}
   else if(a==='shift'){go('SHIFT');}
   else if(a==='exit'){connectTo(skin==='alfa'?'oschad':'alfa');}
   else connectTo(a);
@@ -414,7 +452,7 @@ function press(k){
   }
   beep(1700,.04);
 
-  if(state==='WAIT'&&(k==='4'||k==='6')){method=k==='4'?'tap':'swipe';render();clearTimeout(timer);timer=setTimeout(function(){go('CONNECT');},2500);return;}
+  if(state==='WAIT'&&k==='4'){go('CONNECT');return;}
   if(k==='F4'){if(state!=='MENU')toMenu();return;}
   if(k==='F3'||k==='#'){
     if(state==='MENU'||state==='HOME'||state==='AMOUNT'||state==='SUCCESS'||state==='FAIL'||state==='INFO')showTx();
@@ -505,7 +543,7 @@ document.addEventListener('keydown',function(e){
   press(k);
 });
 
-/* ---------- масштаб под экран ---------- */
+/* ---------- масштаб под экран и живой переворот ---------- */
 function fit(){
   var w=window.innerWidth,h=window.innerHeight,s=Math.min(w/320,h/480);
   if(s>2.2)s=2.2;
@@ -516,8 +554,19 @@ function fit(){
 }
 window.addEventListener('resize',fit);
 window.addEventListener('orientationchange',function(){setTimeout(fit,200);});
-var rot=document.getElementById('rot'),back=document.getElementById('back');
-document.getElementById('flipbtn').addEventListener('click',function(){rot.classList.toggle('flipped');});
+
+var rot=document.getElementById('rot'),back=document.getElementById('back'),isFlipped=false,flipTimer=null;
+document.getElementById('flipbtn').addEventListener('click',function(){
+  isFlipped=!isFlipped;
+  clearTimeout(flipTimer);
+  if(isFlipped)rot.classList.add('flip');
+  else rot.classList.remove('flip');
+  flipTimer=setTimeout(function(){
+    if(isFlipped)rot.classList.add('show-back');
+    else rot.classList.remove('show-back');
+  },340);
+});
+
 document.getElementById('pwr').addEventListener('click',function(){if(power)powerOff();else{power=true;back.className='';go('BOOT');}});
 function powerOff(){clearTimeout(timer);power=false;state='OFF';render();back.className='off';}
 fit();
