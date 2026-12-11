@@ -56,15 +56,15 @@ body{background:#0b0d11;background:-webkit-radial-gradient(50% 30%,ellipse farth
 
 .hd{position:absolute;left:0;right:0;top:0;height:18px;line-height:18px;font-size:10px;font-weight:700;padding:0 9px;letter-spacing:.3px;color:#fff}
 .hd .clk{float:right;font-weight:500;opacity:.9}
-.bd{position:absolute;left:0;right:0;top:18px;bottom:0;text-align:center;padding:4px 6px 0}
+.bd{position:absolute;left:0;right:0;top:18px;bottom:0;text-align:center;padding:3px 6px 0}
 .ttl{font-size:9px;font-weight:700;letter-spacing:1.4px;height:12px;line-height:12px;position:relative}
 .ttl.l{text-align:left;padding-left:8px}
 .ttl .ar{position:absolute;right:8px;top:0;letter-spacing:2px}
 .lab{font-size:11px;margin-top:4px}
 .amt{font-size:27px;font-weight:700;margin-top:3px;letter-spacing:-.4px}
-.amt.sm{font-size:14px;margin-top:1px;letter-spacing:0}
+.amt.sm{font-size:13px;margin-top:0;letter-spacing:0}
 .hint{position:absolute;left:0;right:0;bottom:4px;font-size:8.5px}
-.t1{font-size:13px;font-weight:700;margin-top:4px}
+.t1{font-size:12px;font-weight:700;margin-top:2px}
 .t1.s{font-size:11.5px}
 .t2{font-size:10px;margin-top:3px}
 .ln{font-size:10px;margin-top:2px}
@@ -73,12 +73,11 @@ body{background:#0b0d11;background:-webkit-radial-gradient(50% 30%,ellipse farth
 .spin{width:26px;height:26px;margin:7px auto 0;border:3px solid #c3d4c9;border-top-color:#00a651;border-radius:50%;-webkit-animation:sp .8s linear infinite;animation:sp .8s linear infinite}
 @-webkit-keyframes sp{to{-webkit-transform:rotate(360deg)}}
 @keyframes sp{to{transform:rotate(360deg)}}
-.wave{margin-top:4px}
-.wave path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;opacity:.2;-webkit-animation:wv 1.2s infinite;animation:wv 1.2s infinite}
-.wave path:nth-child(2){-webkit-animation-delay:.2s;animation-delay:.2s}
-.wave path:nth-child(3){-webkit-animation-delay:.4s;animation-delay:.4s}
-@-webkit-keyframes wv{50%{opacity:1}}
-@keyframes wv{50%{opacity:1}}
+
+.tap-art{display:block;width:62px;height:38px;margin:2px auto 0;-webkit-animation:tapPulse 1.2s ease-in-out infinite;animation:tapPulse 1.2s ease-in-out infinite}
+@-webkit-keyframes tapPulse{0%,100%{-webkit-transform:scale(1)}50%{-webkit-transform:scale(1.07)}}
+@keyframes tapPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+
 .shake{-webkit-animation:shk .35s;animation:shk .35s}
 @-webkit-keyframes shk{20%{-webkit-transform:translateX(-5px)}40%{-webkit-transform:translateX(5px)}60%{-webkit-transform:translateX(-4px)}80%{-webkit-transform:translateX(3px)}}
 @keyframes shk{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
@@ -108,21 +107,19 @@ body{background:#0b0d11;background:-webkit-radial-gradient(50% 30%,ellipse farth
 @keyframes vk{to{stroke-dashoffset:0}}
 
 /* ===== СКИНЫ ДИСПЛЕЯ (ПРЯМЫЕ ЦВЕТА ДЛЯ iOS 9) ===== */
-/* Ощадбанк */
 #lcd.sk-oschad{background:#eef5f0;background:-webkit-linear-gradient(#f8fbf9,#e6efe9);background:linear-gradient(#f8fbf9,#e6efe9);color:#10241a}
 #lcd.sk-oschad .hd,#lcd.sk-oschad .boot,#lcd.sk-oschad .menu li.sel{background:#00a651;color:#fff}
-#lcd.sk-oschad .ttl,#lcd.sk-oschad .wave,#lcd.sk-oschad .edge{color:#00a651}
+#lcd.sk-oschad .ttl,#lcd.sk-oschad .tap-art{color:#00a651}
 #lcd.sk-oschad .lab,#lcd.sk-oschad .hint,#lcd.sk-oschad .t2,#lcd.sk-oschad .ln{color:#5b7566}
 #lcd.sk-oschad .pin i{border-color:#c3d4c9;background:#fff;color:#10241a}
 #lcd.sk-oschad .spin{border-color:#c3d4c9;border-top-color:#00a651}
 #lcd.sk-oschad .ok{color:#0a8a3e}#lcd.sk-oschad .bad{color:#c4281c}#lcd.sk-oschad .warn{color:#a56a00}
 
-/* monobank */
 #lcd.sk-mono{background:#0f0f11;color:#f5f5f6}
 #lcd.sk-mono .hd,#lcd.sk-mono .boot{background:#000;color:#fff}
 #lcd.sk-mono .hd{border-bottom:2px solid #ff5a50}
 #lcd.sk-mono .menu li.sel{background:#fff;color:#000}
-#lcd.sk-mono .ttl,#lcd.sk-mono .wave,#lcd.sk-mono .edge{color:#ff5a50}
+#lcd.sk-mono .ttl,#lcd.sk-mono .tap-art{color:#ff5a50}
 #lcd.sk-mono .lab,#lcd.sk-mono .hint,#lcd.sk-mono .t2,#lcd.sk-mono .ln{color:#8e8e96}
 #lcd.sk-mono .pin i{border-color:#3a3a41;background:#1b1b1e;color:#f5f5f6}
 #lcd.sk-mono .spin{border-color:#3a3a41;border-top-color:#ff5a50}
@@ -130,28 +127,25 @@ body{background:#0b0d11;background:-webkit-radial-gradient(50% 30%,ellipse farth
 #lcd.sk-mono .boot .bar i{background:#ff5a50}
 #lcd.sk-mono .ok{color:#3ddc84}#lcd.sk-mono .bad{color:#ff6a60}#lcd.sk-mono .warn{color:#ffb347}
 
-/* ПриватБанк */
 #lcd.sk-privat{background:#eef5e8;background:-webkit-linear-gradient(#fbfdf9,#e9f1e2);background:linear-gradient(#fbfdf9,#e9f1e2);color:#1f2c14}
 #lcd.sk-privat .hd,#lcd.sk-privat .boot,#lcd.sk-privat .menu li.sel{background:#6ab023;color:#fff}
-#lcd.sk-privat .ttl,#lcd.sk-privat .wave,#lcd.sk-privat .edge{color:#5fa81c}
+#lcd.sk-privat .ttl,#lcd.sk-privat .tap-art{color:#5fa81c}
 #lcd.sk-privat .lab,#lcd.sk-privat .hint,#lcd.sk-privat .t2,#lcd.sk-privat .ln{color:#61784d}
 #lcd.sk-privat .pin i{border-color:#cfe0c2;background:#fff;color:#1f2c14}
 #lcd.sk-privat .spin{border-color:#cfe0c2;border-top-color:#5fa81c}
 #lcd.sk-privat .ok{color:#3f8a12}#lcd.sk-privat .bad{color:#c4281c}#lcd.sk-privat .warn{color:#a56a00}
 
-/* Альфа-Банк */
 #lcd.sk-alfa{background:#fff;color:#1a1a1a}
 #lcd.sk-alfa .hd,#lcd.sk-alfa .boot,#lcd.sk-alfa .menu li.sel{background:#ef3124;color:#fff}
-#lcd.sk-alfa .ttl,#lcd.sk-alfa .wave,#lcd.sk-alfa .edge{color:#ef3124}
+#lcd.sk-alfa .ttl,#lcd.sk-alfa .tap-art{color:#ef3124}
 #lcd.sk-alfa .lab,#lcd.sk-alfa .hint,#lcd.sk-alfa .t2,#lcd.sk-alfa .ln{color:#6b6b6b}
 #lcd.sk-alfa .pin i{border-color:#e6d2d0;background:#fff;color:#1a1a1a}
 #lcd.sk-alfa .spin{border-color:#e6d2d0;border-top-color:#ef3124}
 #lcd.sk-alfa .ok{color:#1a9a3a}#lcd.sk-alfa .bad{color:#ef3124}#lcd.sk-alfa .warn{color:#b87400}
 
-/* ВТБ Банк */
 #lcd.sk-vtb{background:#eaf0f8;background:-webkit-linear-gradient(#f6f9fd,#e3ebf6);background:linear-gradient(#f6f9fd,#e3ebf6);color:#0f1d3a}
 #lcd.sk-vtb .hd,#lcd.sk-vtb .boot,#lcd.sk-vtb .menu li.sel{background:#0a2896;color:#fff}
-#lcd.sk-vtb .ttl,#lcd.sk-vtb .wave,#lcd.sk-vtb .edge{color:#0a2896}
+#lcd.sk-vtb .ttl,#lcd.sk-vtb .tap-art{color:#0a2896}
 #lcd.sk-vtb .lab,#lcd.sk-vtb .hint,#lcd.sk-vtb .t2,#lcd.sk-vtb .ln{color:#56658a}
 #lcd.sk-vtb .pin i{border-color:#c5d0e6;background:#fff;color:#0f1d3a}
 #lcd.sk-vtb .spin{border-color:#c5d0e6;border-top-color:#0a2896}
@@ -192,10 +186,6 @@ body{background:#0b0d11;background:-webkit-radial-gradient(50% 30%,ellipse farth
 .home .hc{margin-top:14px;font-size:11px;opacity:.85}
 .home .bl{margin-top:12px}
 .home .hh{position:absolute;left:0;right:0;bottom:8px;font-size:9px;opacity:.8}
-.edge{position:absolute;top:44%;font-size:15px;-webkit-animation:ed .9s infinite;animation:ed .9s infinite}
-.edge.l{left:5px}
-@-webkit-keyframes ed{50%{opacity:.15}}
-@keyframes ed{50%{opacity:.15}}
 </style>
 </head>
 <body>
@@ -242,7 +232,7 @@ var T={
  ru:{menu:'МЕНЮ',pay:'ОПЛАТА',enterAmt:'Введите сумму',hAmt:'[OK] — далее · [✕] — меню',hMenu:'▲▼ выбор · [OK] — открыть',
   tap:'Приложите карту',conn:'Связь с банком',wt:'Подождите…',enterPin:'Введите ПИН-код',hPin:'[OK] — подтвердить · [←] — стереть',
   proc:'Обработка…',topup:'Пожалуйста, пополните баланс',topup2:'Ожидаем пополнение…',
-  okT:'ОПЛАТА УСПІШНА',failT:'ОПЛАТА НЕУСПЕШНА',rPin:'Неверный ПИН-код',rFunds:'Недостаточно средств',
+  okT:'ОПЛАТА УСПЕШНА',failT:'ОПЛАТА НЕУСПЕШНА',rPin:'Неверный ПИН-код',rFunds:'Недостаточно средств',
   hDone:'[OK] — в меню',auth:'Код авт.',cancelled:'Операция отменена',
   refund:'ВОЗВРАТ',refundNA:'Возврат недоступен',refund2:'Обратитесь в банк',
   rcpt:'ЧЕК',noOps:'Нет операций',noOps2:'Оплат ещё не было',rOk:'УСПЕШНО',rBad:'ОТКЛОНЕНО',card:'Карта Visa',reason:'Причина',
@@ -298,7 +288,7 @@ function randAuth(){return String(Math.floor(100000+Math.random()*900000));}
 var ICON_OK='<svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#0a9a44"/><polyline points="11,21 18,28 30,13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 var ICON_BAD='<svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#d03020"/><line x1="12" y1="12" x2="28" y2="28" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="28" y1="12" x2="12" y2="28" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>';
 var ICON_WARN='<svg width="36" height="36" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#f0a500"/><rect x="18" y="9" width="4" height="15" rx="2" fill="#fff"/><circle cx="20" cy="30" r="2.6" fill="#fff"/></svg>';
-var ICON_NFC='<svg class="wave" width="60" height="40" viewBox="0 0 60 40"><path d="M14 30 Q20 20 14 10"/><path d="M25 35 Q38 20 25 5"/><path d="M36 40 Q56 20 36 0"/></svg>';
+var ICON_CARD_TAP='<svg class="tap-art" viewBox="0 0 64 40"><rect x="4" y="7" width="34" height="24" rx="4" fill="#1e293b" stroke="currentColor" stroke-width="2"/><rect x="9" y="14" width="9" height="7" rx="1.5" fill="#fbbf24"/><line x1="9" y1="25" x2="22" y2="25" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M44 13 Q49 20 44 27" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M50 9 Q58 20 50 31" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M56 5 Q66 20 56 35" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 var VISA_HTML='<div class="visa"><div class="vt">Visa</div><svg class="vc" viewBox="0 0 76 76"><circle cx="38" cy="38" r="36" fill="#000"/><polyline points="21,39 33,51 56,26" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
 
 /* ---------- отрисовка ---------- */
@@ -322,7 +312,7 @@ function render(){
       break;
     case 'WAIT':
       ledMode='blink';
-      b='<div class="ttl">'+t.pay+'</div>'+amtSm+'<div class="t1">'+t.tap+'</div>'+ICON_NFC+'<div class="edge l">◀</div>';
+      b='<div class="ttl">'+t.pay+'</div>'+amtSm+'<div class="t1">'+t.tap+'</div>'+ICON_CARD_TAP;
       break;
     case 'VISA':
       ledMode='all';
@@ -379,7 +369,7 @@ function go(s){
   clearTimeout(timer);state=s;render();
   var tm={
     BOOT:function(){beep(900,.08,0,'sine');beep(1300,.08,.15,'sine');beep(1800,.12,.3,'sine');timer=setTimeout(toMenu,2000);},
-    WAIT:function(){beep(1200,.05);},
+    WAIT:function(){beep(1200,.05);timer=setTimeout(function(){go('CONNECT');},3000);},
     SHIFT:function(){var q=0;for(var i=0;i<sales.length;i++)q+=sales[i];shiftInfo={n:sales.length,s:q};sales=[];lastTx=null;timer=setTimeout(function(){state='SHIFTREP';render();beep(1200,.12,0,'sine');timer=setTimeout(powerOff,3800);},2000);},
     VISA:function(){beep(1500,.1,1.5,'sine');beep(2000,.2,1.65,'sine');timer=setTimeout(function(){go('SUCCESS');},2900);},
     CONNECT:function(){timer=setTimeout(function(){pin='';go('PIN');},1700);},
